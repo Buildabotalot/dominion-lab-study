@@ -1,0 +1,30 @@
+Notebook (the plan that wins: money first, one Smithy)
+
+What to buy, by coins in hand. Follow this every turn, in every game.
+
+1. 8 or more coins: buy Province. Always, from the first time I can. Never take anything else with 8 or more.
+2. 6 or 7 coins: buy Gold.
+3. 4 or 5 coins: buy Smithy if my deck has no Smithy yet. If I already own one Smithy, buy Silver.
+4. 3 coins: buy Silver.
+5. 2 coins or fewer: buy nothing. End buys. An empty buy is better than a weak card.
+
+Endgame, counted from the Province pile in "Supply left":
+- 2 or fewer Provinces left: with 5, 6 or 7 coins buy Duchy instead of Gold, Smithy or Silver.
+- 1 Province left: with 2, 3 or 4 coins buy Estate.
+- Before that, never buy Duchy or Estate. They score a little and weaken every later hand.
+
+Never buy: Copper, Curse, a second Smithy, Village, Cellar, Workshop, Moat, Merchant, Market, Militia, Mine, Remodel. If a card set has no Smithy, buy Silver in its place.
+
+Why this wins:
+- Provinces decide the game. Each is 6 points, and the game ends when the pile is empty. The deck that reaches 8 coins more often takes most of them.
+- Gold and Silver raise the coins in every future hand. Copper, Estate and cheap Actions lower the average hand.
+- One Smithy draws 3 more cards, which is usually 3 or more extra coins that turn. I get one Action a turn, so a second Action card mostly sits unused in my hand.
+- Played this way, a game is over in about 15 to 18 turns with about 30 points. A deck that is still buying Estates and Villages at turn 15 has already lost.
+
+Mistakes to avoid:
+- Buying Duchy with 8 coins. Province is always better.
+- Buying Estate or Copper with a small hand. Buy nothing.
+- Buying Duchy early because the opponent does. Ignore the opponent's Duchies and race for Provinces.
+- Adding Action cards for variety. This deck wants Treasure plus one Smithy.
+
+If the opponent plays the same plan, keep to it. Whoever reaches 8 coins more often wins.

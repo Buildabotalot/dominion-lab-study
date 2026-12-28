@@ -1,0 +1,48 @@
+{
+  "source_commit": "1e1c857da3ba57cd85b49706d32205910c74a79f",
+  "scope": "isolated definitions with stub state; not full-game or paper replication",
+  "own_draw_order": [
+    [
+      "Copper",
+      "Estate"
+    ],
+    [
+      "Estate",
+      "Copper"
+    ]
+  ],
+  "opponent_all_cards": [
+    "Copper",
+    "Copper",
+    "Estate"
+  ],
+  "tied_vp_ending_on_first_seat": {
+    "observed": [
+      0,
+      1
+    ],
+    "expected_with_first_seat_one_extra_turn": [
+      1
+    ]
+  },
+  "tied_vp_ending_on_second_seat": {
+    "observed": [
+      1
+    ],
+    "expected_with_equal_turns": [
+      0,
+      1
+    ]
+  },
+  "duplicate_indices": {
+    "observed_effects": [
+      "executed",
+      "executed"
+    ],
+    "expected": "reject before mutation"
+  },
+  "negative_index": {
+    "observed_effect_count": 1,
+    "expected": "reject"
+  }
+}

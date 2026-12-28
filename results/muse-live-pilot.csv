@@ -1,0 +1,9 @@
+stage,attempt,arm,pair,learner_seat,learner_started,result,reason,learner_vp,opponent_vp,learner_turns,opponent_turns,match_points,learner_calls,successful_notebook_retrievals,input_tokens,output_tokens
+original_compatibility,1,live_experienced,,0,1,protocol_forfeit,invalid_output_limit,,,3,3,,14,0,96529,2041
+patched_compatibility,1,live_experienced,,0,1,completed,province_empty,28,33,17,17,0,82,0,576609,17799
+training,1,live_experienced,,0,1,completed,province_empty,37,36,18,17,1,80,0,548564,17023
+training,2,live_experienced,,1,0,completed,province_empty,36,27,15,16,1,68,0,491458,12258
+training,3,live_experienced,,0,1,completed,province_empty,33,22,15,14,1,61,2,441086,11220
+training,4,live_experienced,,1,0,completed,province_empty,25,36,13,14,0,55,1,395675,11318
+training,5,live_experienced,,0,1,completed,province_empty,21,42,19,19,0,73,0,547570,16513
+probe,1,notebook_only,1,0,1,paused,invalid_call_count,,,17,17,,77,0,549519,16744

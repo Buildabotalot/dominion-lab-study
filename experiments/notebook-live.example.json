@@ -1,0 +1,25 @@
+{
+  "version": "live-study-1",
+  "study": {
+    "design": "notebook_transfer",
+    "models": ["gpt-6.1-sol"],
+    "lineages": 1,
+    "learningGames": 0,
+    "probePairs": 5,
+    "kingdomId": "witching-hour",
+    "opponentFamilies": ["engine"],
+    "maxInputTokens": 32000,
+    "compactAtTokens": 24000,
+    "maxOutputTokens": 2048,
+    "maxMemoryBytes": 16384,
+    "maxSummaryBytes": 16384,
+    "reflectionCalls": 2
+  },
+  "runtime": {
+    "paidExecution": false,
+    "accessVerified": false,
+    "environmentReviewed": false,
+    "limitMicros": 0,
+    "prices": { "gpt-6.1-sol": { "inputCeiling": 5, "output": 10 } }
+  }
+}

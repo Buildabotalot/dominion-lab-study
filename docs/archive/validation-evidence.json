@@ -1,0 +1,353 @@
+{
+  "checked_on": "2026-11-21",
+  "reference_comparison": {
+    "checkedAt": "2026-11-11T19:51:22.568Z",
+    "sourceDigest": "7b75545bc6ede77c45bf0aa1dc23a4f33d42518728a393565d8170e4d64bce84",
+    "cases": 30,
+    "comparableCases": 29,
+    "matchingFinalStates": 29,
+    "timingDifferences": [
+      {
+        "name": "Militia",
+        "local": [
+          {
+            "attackerHand": 4,
+            "coins": 0
+          }
+        ],
+        "reference": [
+          {
+            "attackerHand": 4,
+            "coins": 2
+          }
+        ]
+      },
+      {
+        "name": "Witch",
+        "local": [
+          {
+            "attackerHand": 4,
+            "coins": 0
+          }
+        ],
+        "reference": [
+          {
+            "attackerHand": 6,
+            "coins": 0
+          }
+        ]
+      },
+      {
+        "name": "Militia: blocked",
+        "local": [
+          {
+            "attackerHand": 4,
+            "coins": 0
+          }
+        ],
+        "reference": [
+          {
+            "attackerHand": 4,
+            "coins": 2
+          }
+        ]
+      },
+      {
+        "name": "Witch: blocked",
+        "local": [
+          {
+            "attackerHand": 4,
+            "coins": 0
+          }
+        ],
+        "reference": [
+          {
+            "attackerHand": 6,
+            "coins": 0
+          }
+        ]
+      },
+      {
+        "name": "Witch: empty Curses",
+        "local": [
+          {
+            "attackerHand": 4,
+            "coins": 0
+          }
+        ],
+        "reference": [
+          {
+            "attackerHand": 6,
+            "coins": 0
+          }
+        ]
+      }
+    ],
+    "timingFailures": [],
+    "referenceLimitations": [
+      {
+        "name": "Workshop: no affordable pile remains",
+        "error": {
+          "type": "AssertionError",
+          "file": "pyminion/expansions/base.py",
+          "line": 362
+        }
+      }
+    ],
+    "referenceFailures": [],
+    "scope": "Deterministic effect fixtures, not full-game equivalence or independent human sign-off. Draw order is preset, not shared RNG. Reaction timing differences are reported separately and adjudicated against official rules.",
+    "upstreamCommit": "707b48263fef33fd276eb6949229399fa2d852fc",
+    "reference": {
+      "repository": "https://github.com/evanofslack/pyminion",
+      "commit": "707b48263fef33fd276eb6949229399fa2d852fc",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha": "5427484132d4577d2da6310cd9a81e334dddcf34"
+        },
+        {
+          "path": "pyminion/__init__.py",
+          "sha": "8b4dc7ecba9336b84e94205c5839bfc06327d23e"
+        },
+        {
+          "path": "pyminion/core.py",
+          "sha": "d475ac984d5343a4ed8360853b1921f2adeb48db"
+        },
+        {
+          "path": "pyminion/decider.py",
+          "sha": "9eef2c59c5d80c79e619329ee3e256295b013235"
+        },
+        {
+          "path": "pyminion/duration.py",
+          "sha": "0099bf1e3cbe2e3817ee1eb30d34fbeb6786f00c"
+        },
+        {
+          "path": "pyminion/effects.py",
+          "sha": "be11f02ef8cd9f120e56007cdad32d1c02d05e88"
+        },
+        {
+          "path": "pyminion/exceptions.py",
+          "sha": "6c333a2d02697f052a0b3e9105a87baa37d698c5"
+        },
+        {
+          "path": "pyminion/expansions/alchemy.py",
+          "sha": "5f04693285dd58aff6f59f695a1e6efcdd849b20"
+        },
+        {
+          "path": "pyminion/expansions/base.py",
+          "sha": "e31f14c3474d04cee8bc766e9ad6775d57bc6596"
+        },
+        {
+          "path": "pyminion/game.py",
+          "sha": "91b1892ad9f3e2ce0bc23fb391e59f61a2c9f7cb"
+        },
+        {
+          "path": "pyminion/human.py",
+          "sha": "715becc24c5a6b0f4447ff0ffb1ec48d0acee78b"
+        },
+        {
+          "path": "pyminion/player.py",
+          "sha": "f2c8a1bf246c39258e16aa6074d5de9a05d4b178"
+        },
+        {
+          "path": "pyminion/result.py",
+          "sha": "a1149bc21d78e729235adf0772795f1965f6d3a6"
+        },
+        {
+          "path": "pyminion/simulator.py",
+          "sha": "034d74457798e91e1c42bfdc363c997c5e9b8a39"
+        },
+        {
+          "path": "pyminion/expansions/__init__.py",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      ]
+    },
+    "mismatches": []
+  },
+  "process_recovery": {
+    "checksPassed": 5,
+    "oldLockRaceReproduced": true,
+    "recoveryGuardFixVerified": true,
+    "apiSpendUSD": 0
+  },
+  "wholeGameReference": {
+    "games": 29,
+    "matchedTurnBoundaries": 1276,
+    "matchedShuffles": 456,
+    "attacks": {
+      "Militia": {
+        "played": 83,
+        "blocked": 28,
+        "declinedMoat": 13,
+        "discardedCards": 110
+      },
+      "Witch": {
+        "played": 64,
+        "blocked": 18,
+        "declinedMoat": 12,
+        "discardedCards": 0
+      }
+    },
+    "actionCardsPlayed": [
+      "Cellar",
+      "Chapel",
+      "Council Room",
+      "Festival",
+      "Laboratory",
+      "Market",
+      "Merchant",
+      "Militia",
+      "Mine",
+      "Moat",
+      "Remodel",
+      "Smithy",
+      "Village",
+      "Witch",
+      "Workshop"
+    ],
+    "multiplePurchaseTurns": 20,
+    "endings": {
+      "province_empty": 27,
+      "three_piles_empty": 2
+    },
+    "scope": "Matched chance and scripted decisions. Discard order normalized at turn boundaries."
+  },
+  "backendUISweep": {
+    "checked_on": "2026-11-13",
+    "stress": {
+      "sourceDigest": "dda2b2793d98e5ffcacdd2b4ebd49d03e04209a12e8823850dac662db78bacde",
+      "games": 200,
+      "completed": 196,
+      "randomTruncations": 4,
+      "scriptedTruncations": 0,
+      "actions": 78766,
+      "failures": [],
+      "coverage": {
+        "treasure": 33613,
+        "buy": 12238,
+        "cleanup": 10528,
+        "action": 17427,
+        "trash": 1349,
+        "reaction": 2101,
+        "discard": 1406,
+        "gain": 95,
+        "remodel": 9
+      },
+      "panel": {
+        "money vs money": {
+          "games": 13,
+          "firstSeatPoints": 4,
+          "secondSeatPoints": 9
+        },
+        "engine vs money": {
+          "games": 11,
+          "firstSeatPoints": 4,
+          "secondSeatPoints": 7
+        },
+        "pressure vs money": {
+          "games": 13,
+          "firstSeatPoints": 6,
+          "secondSeatPoints": 7
+        },
+        "gardens vs money": {
+          "games": 10,
+          "firstSeatPoints": 0,
+          "secondSeatPoints": 10
+        },
+        "money vs engine": {
+          "games": 13,
+          "firstSeatPoints": 10,
+          "secondSeatPoints": 3
+        },
+        "engine vs engine": {
+          "games": 11,
+          "firstSeatPoints": 7,
+          "secondSeatPoints": 4
+        },
+        "pressure vs engine": {
+          "games": 13,
+          "firstSeatPoints": 6,
+          "secondSeatPoints": 7
+        },
+        "gardens vs engine": {
+          "games": 10,
+          "firstSeatPoints": 1,
+          "secondSeatPoints": 9
+        },
+        "money vs pressure": {
+          "games": 12,
+          "firstSeatPoints": 9,
+          "secondSeatPoints": 3
+        },
+        "pressure vs pressure": {
+          "games": 12,
+          "firstSeatPoints": 5,
+          "secondSeatPoints": 7
+        },
+        "gardens vs pressure": {
+          "games": 10,
+          "firstSeatPoints": 2,
+          "secondSeatPoints": 8
+        },
+        "money vs gardens": {
+          "games": 12,
+          "firstSeatPoints": 10,
+          "secondSeatPoints": 2
+        },
+        "engine vs gardens": {
+          "games": 9,
+          "firstSeatPoints": 8,
+          "secondSeatPoints": 1
+        },
+        "pressure vs gardens": {
+          "games": 12,
+          "firstSeatPoints": 10,
+          "secondSeatPoints": 2
+        },
+        "gardens vs gardens": {
+          "games": 10,
+          "firstSeatPoints": 4.5,
+          "secondSeatPoints": 5.5
+        },
+        "engine vs pressure": {
+          "games": 9,
+          "firstSeatPoints": 5,
+          "secondSeatPoints": 4
+        }
+      },
+      "apiSpendUSD": 0,
+      "caveat": "Engineering stress and exploratory policy characterization, not independent conformance review or model evidence."
+    }
+  },
+  "adversarialSweep20261121": {
+    "checked_on": "2026-11-21",
+    "fixed": [
+      "Bind child journals to scheduled initial deal, seat, sessions and limits before resume.",
+      "Persist configured inference origin; distinguish injected simulations and unknown legacy origin in reports and UI; reject origin changes on resume.",
+      "Independently verify scripted winners and turn counts as well as VP.",
+      "Delete filename-version tombstones; retain only active file versions and one revision counter.",
+      "Exclude empty memory reads from action-level retrieval citations."
+    ],
+    "reference": {
+      "checkedAt": "2026-11-22T02:50:02.347Z",
+      "sourceDigest": "50507070d6dbad2d954dcccd1f197a5c561e7405aa3dcedb001bffe43764bb75",
+      "cases": 30,
+      "comparableCases": 29,
+      "matchingFinalStates": 29,
+      "knownExceptions": 1,
+      "timingDifferences": 5,
+      "mismatches": 0,
+      "scope": "Deterministic effect fixtures, not full-game equivalence."
+    },
+    "savedEvidenceRevalidation": {
+      "checkedAt": "2026-11-22T02:44:41.667Z",
+      "originalSourceDigest": "acfe920c47edfe701f9208d87f28a1615d410df4ada4e980187a43e4dff8f3ce",
+      "validationSourceDigest": "50507070d6dbad2d954dcccd1f197a5c561e7405aa3dcedb001bffe43764bb75",
+      "reportSHA256": "5c927949076aef3fd536dd570fa1f2b66803d985c9173aba0d1bc40998674cbd",
+      "gamesReplayed": 252,
+      "continuationsReproduced": 120,
+      "note": "Revalidation of saved evidence. Repeated continuations are not new independent observations."
+    }
+  }
+}

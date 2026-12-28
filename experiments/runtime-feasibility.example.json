@@ -1,0 +1,16 @@
+{
+  "purpose": "feasibility_not_confirmatory",
+  "models": ["gpt-6.1-sol", "gpt-6.1-sol"],
+  "transports": ["openai", "mock"],
+  "runtime": {
+    "paidExecution": false,
+    "accessVerified": false,
+    "environmentReviewed": false,
+    "limitMicros": 0,
+    "prices": {
+      "gpt-6.1-sol": {"inputCeiling": 5, "output": 10},
+      "gpt-6-astra": {"inputCeiling": 25, "output": 50}
+    }
+  },
+  "notes": "Disabled example. Model names and price estimates are historical settings."
+}

@@ -1,0 +1,4 @@
+kingdom,source,games,uniqueDeals,identicalResults,learnerStarts,wins,draws,losses,totalPlayerTurns,calls,settled,rejected,apiSpendUSD
+witching-hour,scripted_mock,12,6,6,3,5,0,1,580,3230,3230,0,0
+garden-path,scripted_mock,12,6,6,3,4,0,2,416,2100,2100,0,0
+silver-lining,scripted_mock,12,6,6,3,0,0,6,482,2624,2624,0,0

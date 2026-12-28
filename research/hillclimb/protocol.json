@@ -1,0 +1,385 @@
+{
+  "version": "hillclimb-v1",
+  "status": "Notes study implemented. Weight training remains a proposal.",
+  "prices_usd_per_million_tokens": {
+    "source": "https://thinkingmachines.ai/tinker/pricing/ (prices as of 2026-10-19, read 2026-11-28; the Inkling 2 Small row read 2026-12-03). Paid rows are for cost reporting, except the replay writer in practice.pairs.replay.",
+    "thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+      "prefill": 0,
+      "sample": 0,
+      "train": 0
+    },
+    "thinkingmachines/Inkling-2-Mini": {
+      "prefill": 0.15,
+      "sample": 0.5,
+      "train": 0.75
+    },
+    "thinkingmachines/Inkling-2-Small": {
+      "prefill": 0.3,
+      "sample": 1.0,
+      "train": 1.5
+    },
+    "Qwen/Qwen3.5-4B": {
+      "prefill": 0.33,
+      "sample": 1.005,
+      "train": 0.737
+    },
+    "Qwen/Qwen3.5-9B": {
+      "prefill": 0.3,
+      "sample": 0.807,
+      "train": 1.463
+    },
+    "Qwen/Qwen3.6-35B-A3B": {
+      "prefill": 0.45,
+      "sample": 1.335,
+      "train": 1.177
+    },
+    "Qwen/Qwen3.8-27B": {
+      "prefill": 0.6975,
+      "sample": 5.595,
+      "train": 4.103
+    }
+  },
+  "models": {
+    "study": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "rule": "Every arm, checkpoint and evaluation uses the study model ID. The adapter refuses any model ID that does not end in ':free'. The one exception is the notebook writer of the replay stage, which is paid and has its own dollar cap in practice.pairs.replay.writer.",
+    "pilot_bounds": {
+      "valid_action_rate_min": 0.98,
+      "league_points_min": 0.1,
+      "league_points_max": 0.6,
+      "probe_accuracy_min": 0.2,
+      "probe_accuracy_max": 0.8
+    },
+    "if_bounds_fail": "Stop and report. Do not switch models without a new decision."
+  },
+  "budget": {
+    "paid_token_cap_usd": 0
+  },
+  "runner": {
+    "job_minutes": 300,
+    "max_chained_runs": 8,
+    "seed_hours_limit": 30
+  },
+  "token_assumptions": {
+    "decisions_per_game": 19,
+    "prompt_tokens": 1000,
+    "output_tokens": 180
+  },
+  "cards": {
+    "all": [
+      "Cellar",
+      "Chapel",
+      "Council Room",
+      "Festival",
+      "Gardens",
+      "Laboratory",
+      "Market",
+      "Merchant",
+      "Militia",
+      "Mine",
+      "Moat",
+      "Remodel",
+      "Smithy",
+      "Village",
+      "Witch",
+      "Workshop"
+    ],
+    "held_out": [
+      "Festival",
+      "Gardens",
+      "Laboratory"
+    ]
+  },
+  "fixed_kingdom": [
+    "Cellar",
+    "Market",
+    "Merchant",
+    "Militia",
+    "Mine",
+    "Moat",
+    "Remodel",
+    "Smithy",
+    "Village",
+    "Workshop"
+  ],
+  "kingdoms": {
+    "split_seed": 20261128,
+    "train": 189,
+    "dev": 36,
+    "test_seen": 60,
+    "test_new": 60,
+    "note": "The fixed kingdom is removed from every split, so it never appears in a new-kingdom panel."
+  },
+  "opponents": {
+    "train": [
+      "paper_big_money",
+      "paper_big_smithy",
+      "paper_big_militia",
+      "paper_double_witch",
+      "paper_village_smithy"
+    ],
+    "test_seen": [
+      "paper_big_money",
+      "paper_big_smithy",
+      "paper_double_witch"
+    ],
+    "test_held_out": [
+      "paper_provincial_menu",
+      "pressure",
+      "engine"
+    ],
+    "fixed_profiles": {
+      "pressure": {
+        "family": "pressure",
+        "duchyAt": 3,
+        "estateAt": 2,
+        "attackCopies": 2
+      },
+      "engine": {
+        "family": "engine",
+        "duchyAt": 3,
+        "estateAt": 2,
+        "attackCopies": 1
+      }
+    }
+  },
+  "policy": {
+    "model_decides": [
+      "buy",
+      "gain"
+    ],
+    "autopilot": "Every other decision uses the reference action and discard priorities in app/src/paper-bots.js, the same for all arms.",
+    "thinking": false,
+    "reply_format": "Reason: <at most 80 words>\\nBuy: <option number>",
+    "max_output_tokens": 192,
+    "retries": 1,
+    "fallback": "End buys, or the first legal option for a mandatory gain. The decision is recorded as invalid.",
+    "forfeit_after_invalid": 3,
+    "never_name_the_game": true
+  },
+  "reward": {
+    "win": 1.0,
+    "draw": 0.5,
+    "loss": 0.0,
+    "speed_weight": 0.25,
+    "milestone_vp": 15,
+    "fast_turn": 10,
+    "slow_turn": 25,
+    "invalid_penalty": 0.05,
+    "note": "Winning sets the base reward. The speed bonus is for how early the player's own deck first reached milestone_vp, counted in its own turns. It is 1 at fast_turn or sooner, 0 at slow_turn or never."
+  },
+  "practice": {
+    "what": "What the model learns from before the new-kingdom tests, by notes or by training",
+    "kingdom": "fixed",
+    "notes_games": 25,
+    "notes_lineages": 10,
+    "notes_snapshots": [
+      0,
+      25
+    ],
+    "notebook_max_words": 400,
+    "bots": [
+      "paper_big_money",
+      "paper_big_smithy",
+      "paper_big_militia"
+    ],
+    "familiar_deals": 20,
+    "new_blocks_per_panel": 20,
+    "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "api_base": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1",
+    "extra_body": {
+      "reasoning_effort": "low"
+    },
+    "practice_temperature": 0.7,
+    "test_temperature": 0,
+    "decision_max_tokens": 3000,
+    "notebook_max_tokens": 4000,
+    "notebook_max_chars": 3200,
+    "milestone_vp": 15,
+    "forfeit_after_invalid": 3,
+    "pairs": {
+      "what": "Two copies of the model practice against each other, each with its own notebook. Pairs and games use notes_lineages and notes_games. One agent's notebook is then tested in a fresh copy on the practice kingdom, against an unpracticed copy of the model and against the bots it never met.",
+      "bot_test_blocks": 10,
+      "model_test_blocks": 20,
+      "follow_ups": "Three follow-ups to the pairs result. expert: a hand-written notebook holding the Big Smithy bot's buying rules, tested with no practice. pairs-teacher: the practice partner is a copy of the model that holds the expert notebook and never rewrites it. pairs-longer: the same ten pairs play on to longer_games and the later notebook is tested.",
+      "expert_notebook": "research/hillclimb/expert_notebook.txt",
+      "expert_bot_test_blocks": 20,
+      "longer_games": 50,
+      "replay": {
+        "what": "No practice games are played. Each learner notebook of the finished pairs-teacher study is rewritten through the 25 games its pair already played, once per arm, starting from the notebook the learner wrote before any game. Arms differ only in the write-up step. compare adds a table of what each player bought at each coin level to the game record and one sentence asking the writer to compare them. writer paid has a bigger model write the notebook. The study model plays every test game.",
+        "source_stage": "pairs-teacher",
+        "bot_test_blocks": 10,
+        "writer": {
+          "model": "thinkingmachines/Inkling-2-Small",
+          "prefill": 0.3,
+          "sample": 1.0,
+          "cap_usd": 0
+        },
+        "arms": [
+          {
+            "name": "same",
+            "compare": false,
+            "writer": "study"
+          },
+          {
+            "name": "coins",
+            "compare": true,
+            "writer": "study"
+          },
+          {
+            "name": "small",
+            "compare": false,
+            "writer": "paid"
+          },
+          {
+            "name": "small-coins",
+            "compare": true,
+            "writer": "paid"
+          }
+        ]
+      },
+      "expert_transfer": "The expert notebook and no notebook on the new_combos and new_cards panels, 20 kingdoms each, against the three bots. The notebook was written for the practice kingdom and names only its cards."
+    },
+    "concurrency": 48
+  },
+  "training": {
+    "loss": "importance_sampling",
+    "lora_rank": 32,
+    "learning_rate": 4e-05,
+    "groups_per_step": 16,
+    "games_per_group": 4,
+    "max_steps": 50,
+    "temperature": 1.0,
+    "dev_eval_every": 5,
+    "dose_response_steps": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "self_play": {
+      "from_step": 10,
+      "share_of_groups": 0.5,
+      "opponent_lag_steps": 5,
+      "note": "The opponent is the learner's own frozen checkpoint from opponent_lag_steps earlier. Only the learner's seat is trained."
+    },
+    "seeds": [
+      7301,
+      8389,
+      9547
+    ],
+    "kingdoms": "varied",
+    "kingdoms_note": "The main run trains on many kingdoms, because one kingdom makes memorized card rules the cheapest way to win. A second run with kingdoms set to fixed measures how much variety matters.",
+    "forecasts": {
+      "enabled": true,
+      "weight": 0.5,
+      "coins_tolerance": 5,
+      "note": "Before each choice the model forecasts its next hand's coins and its chance of winning. The game resolves both, so the estimate is rewarded directly."
+    },
+    "position_tasks": {
+      "train_games": 3000,
+      "test_games": 1500,
+      "share_of_step": 0.25,
+      "samples_per_position": 4,
+      "bots": [
+        "paper_big_money",
+        "paper_big_smithy",
+        "paper_big_militia",
+        "paper_double_witch",
+        "paper_village_smithy",
+        "paper_provincial_menu"
+      ],
+      "note": "One-move tasks where the engine proves the right answer. The test set is pairs that look alike and have opposite answers, scored on both halves being right."
+    }
+  },
+  "evaluation": {
+    "temperature": 0,
+    "blocks_per_panel": 60,
+    "deals_per_kingdom": 1,
+    "dev_kingdoms": 16,
+    "seats": "both",
+    "independent_unit": "kingdom-deal block, averaged over seats and opponents"
+  },
+  "presets": {
+    "standard": {},
+    "lean": {
+      "training": {
+        "groups_per_step": 12,
+        "max_steps": 40,
+        "dose_response_steps": [
+          0,
+          10,
+          20,
+          40
+        ]
+      },
+      "evaluation": {
+        "blocks_per_panel": 40,
+        "dev_kingdoms": 12
+      },
+      "opponents": {
+        "test_seen": [
+          "paper_big_smithy",
+          "paper_double_witch"
+        ],
+        "test_held_out": [
+          "paper_provincial_menu",
+          "pressure"
+        ]
+      }
+    },
+    "rule": "Use standard if the smoke run projects one seed at or under runner.seed_hours_limit. Otherwise use lean if it fits. Otherwise stop and ask."
+  },
+  "rule_variant": {
+    "id": "costs-v1",
+    "cost_overrides": {
+      "Province": 9,
+      "Gold": 7
+    }
+  },
+  "aliases": {
+    "Copper": "Tin token",
+    "Silver": "Brass token",
+    "Gold": "Jade token",
+    "Estate": "Plot",
+    "Duchy": "Orchard",
+    "Province": "Harbor",
+    "Curse": "Blight",
+    "Cellar": "Sorting Room",
+    "Chapel": "Kiln",
+    "Council Room": "Assembly",
+    "Festival": "Fair",
+    "Gardens": "Terraces",
+    "Laboratory": "Workbench",
+    "Market": "Bazaar",
+    "Merchant": "Trader",
+    "Militia": "Raiders",
+    "Mine": "Refinery",
+    "Moat": "Palisade",
+    "Remodel": "Rebuild",
+    "Smithy": "Loom Hall",
+    "Village": "Crossroads",
+    "Witch": "Plague Cart",
+    "Workshop": "Carpentry"
+  },
+  "probes": {
+    "families": [
+      "draw_odds",
+      "hand_value",
+      "invest_or_cash",
+      "race_timing"
+    ],
+    "items_per_family": 100,
+    "pilot_seed": 101,
+    "test_seed": 20261201,
+    "level_rule": "Per family, freeze the level whose untouched pilot accuracy is closest to 0.5."
+  },
+  "targets": {
+    "league_points": 0.1,
+    "probe_accuracy": 0.08
+  },
+  "analysis": {
+    "bootstrap_resamples": 10000,
+    "confidence": 0.95,
+    "claim_rule": "A rung passes when trained minus untouched and trained minus shuffled-reward both have a 95% interval above zero on that rung's primary metric. Rungs are claimed in order: gate, shifted game, reasoning."
+  }
+}

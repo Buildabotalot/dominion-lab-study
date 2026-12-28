@@ -1,0 +1,37 @@
+name: Validate environment
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Rules, isolation, recovery and study tests
+        run: npm test
+      - name: Run offline Python tests
+        run: python3 -m unittest discover -s research/hillclimb -p 'test_*.py'
+      - name: Verify the committed dashboard matches validated source
+        run: npm run build
+      - name: Compare pinned independent engine
+        run: |
+          git clone https://github.com/evanofslack/pyminion.git private/reference/pyminion
+          git -C private/reference/pyminion checkout --detach 707b48263fef33fd276eb6949229399fa2d852fc
+          node app/scripts/reference-check.js private/reference/pyminion
+      - name: Install optional browser test tools
+        run: |
+          npm --prefix qa install --ignore-scripts
+          cd qa
+          npx playwright install --with-deps chromium
+      - name: Browser and real HTTP acceptance
+        run: npm --prefix qa test

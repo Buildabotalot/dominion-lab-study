@@ -1,0 +1,66 @@
+{
+  "repository": "https://github.com/evanofslack/pyminion",
+  "commit": "707b48263fef33fd276eb6949229399fa2d852fc",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "5427484132d4577d2da6310cd9a81e334dddcf34"
+    },
+    {
+      "path": "pyminion/__init__.py",
+      "sha": "8b4dc7ecba9336b84e94205c5839bfc06327d23e"
+    },
+    {
+      "path": "pyminion/core.py",
+      "sha": "d475ac984d5343a4ed8360853b1921f2adeb48db"
+    },
+    {
+      "path": "pyminion/decider.py",
+      "sha": "9eef2c59c5d80c79e619329ee3e256295b013235"
+    },
+    {
+      "path": "pyminion/duration.py",
+      "sha": "0099bf1e3cbe2e3817ee1eb30d34fbeb6786f00c"
+    },
+    {
+      "path": "pyminion/effects.py",
+      "sha": "be11f02ef8cd9f120e56007cdad32d1c02d05e88"
+    },
+    {
+      "path": "pyminion/exceptions.py",
+      "sha": "6c333a2d02697f052a0b3e9105a87baa37d698c5"
+    },
+    {
+      "path": "pyminion/expansions/alchemy.py",
+      "sha": "5f04693285dd58aff6f59f695a1e6efcdd849b20"
+    },
+    {
+      "path": "pyminion/expansions/base.py",
+      "sha": "e31f14c3474d04cee8bc766e9ad6775d57bc6596"
+    },
+    {
+      "path": "pyminion/game.py",
+      "sha": "91b1892ad9f3e2ce0bc23fb391e59f61a2c9f7cb"
+    },
+    {
+      "path": "pyminion/human.py",
+      "sha": "715becc24c5a6b0f4447ff0ffb1ec48d0acee78b"
+    },
+    {
+      "path": "pyminion/player.py",
+      "sha": "f2c8a1bf246c39258e16aa6074d5de9a05d4b178"
+    },
+    {
+      "path": "pyminion/result.py",
+      "sha": "a1149bc21d78e729235adf0772795f1965f6d3a6"
+    },
+    {
+      "path": "pyminion/simulator.py",
+      "sha": "034d74457798e91e1c42bfdc363c997c5e9b8a39"
+    },
+    {
+      "path": "pyminion/expansions/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ]
+}

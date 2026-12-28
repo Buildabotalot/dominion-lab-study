@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect ten-game Dominion experiments, replay each decision, and play against free scripted bots."
+    />
+    <title>Dominion Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a href="#overview" class="brand" aria-label="Dominion Lab home"
+        ><span class="brand-mark">♜</span
+        ><span>DOMINION<span class="brand-sub">RESEARCH LAB</span></span></a
+      >
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview" data-tab="overview"><span>◫</span> Experiments</a>
+        <a href="#studies" data-tab="studies"><span>⇄</span> Memory studies</a>
+        <a href="#play" data-tab="play"><span>♧</span> Play a game</a>
+        <a href="#validation" data-tab="validation"
+          ><span>◎</span> Validation</a
+        >
+        <a href="#architecture" data-tab="architecture"
+          ><span>⌘</span> Architecture</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> LOCAL RESEARCH TOOL
+        <p>Play a bot. Explore a run.<br />Every decision is inspectable.</p>
+        <div class="sidebar-rule"></div>
+        <span class="small"
+          >Local games · Free bots<br />Private player memories</span
+        >
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">WORKSPACE</span><span class="slash">/</span
+          ><span id="page-name">Experiments</span>
+        </div>
+        <span class="mode-pill" id="mode">LOADING</span>
+      </header>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="content" aria-live="polite">
+        <div class="empty">Loading the experiment…</div>
+      </div>
+      <footer>
+        Dominion Lab
+        <span
+          >Independent research prototype · Base second edition · 16 kingdom
+          cards</span
+        >
+      </footer>
+    </main>
+    <dialog id="card-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <div id="card-detail"></div>
+    </dialog>
+  </body>
+</html>

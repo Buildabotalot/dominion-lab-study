@@ -1,0 +1,30 @@
+{
+  "version": "live-study-1",
+  "study": {
+    "models": [
+      "gpt-6.1-sol"
+    ],
+    "lineages": 1,
+    "kingdomId": "witching-hour",
+    "opponentFamilies": [
+      "paper_big_smithy"
+    ],
+    "maxInputTokens": 16000,
+    "compactAtTokens": 8000,
+    "design": "notebook_transfer",
+    "learningGames": 0,
+    "probePairs": 6
+  },
+  "runtime": {
+    "paidExecution": false,
+    "accessVerified": false,
+    "environmentReviewed": false,
+    "limitMicros": 0,
+    "prices": {
+      "gpt-6.1-sol": {
+        "inputCeiling": 5,
+        "output": 10
+      }
+    }
+  }
+}

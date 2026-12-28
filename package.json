@@ -1,0 +1,36 @@
+{
+  "name": "dominion-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "baseline:eval": "node app/scripts/baseline-eval.js",
+    "traces": "node app/scripts/trace-viewer.js --watch",
+    "traces:snapshot": "node app/scripts/trace-viewer.js",
+    "notes:smoke": "node app/scripts/notes-smoke.js",
+    "start": "node app/src/server.js",
+    "test": "node --test app/test/*.test.js qa/trace-viewer.test.js",
+    "demo": "node app/scripts/demo.js",
+    "build": "node app/scripts/build.js",
+    "verify": "node app/scripts/verify.js",
+    "model:mock": "node app/scripts/model-run.js",
+    "model:run": "node app/scripts/model-run.js",
+    "stress": "node app/scripts/stress.js",
+    "model:probe-smoke": "node app/scripts/probe-smoke.js",
+    "study:mock": "node app/scripts/study-run.js",
+    "study:live": "node app/scripts/study-run.js",
+    "study:offline-smoke": "node app/scripts/live-offline-smoke.js",
+    "memory:smoke": "node app/scripts/memory-smoke.js",
+    "notebook:export": "node app/scripts/checkpoint-export.js",
+    "notebook:import": "node app/scripts/notebook-import.js",
+    "notebook:smoke": "node app/scripts/notebook-smoke.js",
+    "pilot:check": "node app/scripts/pilot-check.js",
+    "study:audit": "node app/scripts/study-audit.js",
+    "study:matched-analysis": "node app/scripts/matched-analysis.js",
+    "study:analyze": "node app/scripts/study-analysis.js",
+    "reference:check": "node app/scripts/reference-check.js",
+    "test:browser": "npm --prefix qa test"
+  }
+}

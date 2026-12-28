@@ -1,0 +1,13 @@
+{
+  "models": ["gpt-6.1-sol"],
+  "lineages": 1,
+  "learningGames": 2,
+  "kingdomId": "custom",
+  "kingdomCards": ["Chapel", "Council Room", "Gardens", "Market", "Militia", "Moat", "Smithy", "Village", "Witch", "Workshop"],
+  "maxInputTokens": 16000,
+  "compactAtTokens": 8000,
+  "maxMemoryBytes": 8192,
+  "maxSummaryBytes": 8192,
+  "maxOutputTokens": 2048,
+  "reflectionCalls": 4
+}

@@ -1,0 +1,41 @@
+{
+  "status": "review_required",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "usage": {
+    "requests": 1,
+    "retries": 0,
+    "prompt_tokens": 247,
+    "completion_tokens": 700
+  },
+  "notebooks": [
+    {
+      "after_game": 0,
+      "word_count": 0,
+      "truncated": true,
+      "finish_reason": "length"
+    }
+  ],
+  "decisions": 0,
+  "decision_replies": 0,
+  "invalid_replies": 0,
+  "invalid_reply_rate": null,
+  "finish_reason_counts": {
+    "stop": 0,
+    "length": 0,
+    "other": 0,
+    "unknown": 0
+  },
+  "recovered_on_retry": 0,
+  "fallback_decisions": 0,
+  "games_played": {
+    "practice": 0,
+    "tests": 0
+  },
+  "seconds_per_practice_game": null,
+  "seconds_per_test_game_at_6_parallel": null,
+  "study_games": {
+    "practice": 150,
+    "tests": 3240
+  },
+  "projected_hours": null
+}

@@ -1,0 +1,19 @@
+{
+  "purpose": "compatibility_smoke_not_game_outcomes",
+  "models": ["gpt-6.1-sol", "gpt-6.1-sol"],
+  "transports": ["openai", "mock"],
+  "runtime": {
+    "paidExecution": false,
+    "accessVerified": false,
+    "environmentReviewed": false,
+    "limitMicros": 0,
+    "maxDecisions": 3,
+    "maxCallsPerDecision": 4,
+    "maxTurns": 2,
+    "reflectionCalls": 1,
+    "prices": {
+      "gpt-6.1-sol": {"inputCeiling": 5, "output": 10}
+    }
+  },
+  "notes": "Disabled example. Model names and price estimates are historical settings."
+}

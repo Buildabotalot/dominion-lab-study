@@ -1,0 +1,13 @@
+{
+  "version": "free-study-1",
+  "models": ["gpt-6.1-sol"],
+  "lineages": 1,
+  "learningGames": 2,
+  "kingdomId": "witching-hour",
+  "opponentFamilies": ["money", "engine", "pressure", "gardens"],
+  "maxDecisions": 3000,
+  "maxTurns": 160,
+  "maxCallsPerDecision": 12,
+  "maxInvalids": 2,
+  "reflectionCalls": 4
+}

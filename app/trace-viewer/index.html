@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Replay table · Dominion Lab</title><link rel="stylesheet" href="viewer.css"><script src="viewer.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><div class="brand"><span class="crest" aria-hidden="true">♜</span><span>Dominion <i>Lab</i></span></div><span class="mast-section">Replay table</span><span id="connection" role="status">Loading archive</span></div></header>
+<main>
+<section class="heading"><div><h1>Replay table</h1><p id="subtitle">Recorded games</p></div><div class="pick"><label for="games">Game</label><select id="games" aria-label="Choose game" disabled></select><button type="button" id="fullScreen" aria-pressed="false" hidden>Full screen</button></div></section>
+<div id="alert" role="status" hidden></div>
+<p id="empty" class="empty">Loading recorded gameplay…</p>
+<div id="viewer" hidden>
+<section class="transport" aria-label="Replay controls">
+  <div class="turn-controls"><button id="prevTurn" class="icon" aria-label="Previous turn" title="Previous turn (Shift + Left)">‹</button><select id="turns" aria-label="Jump to turn"></select><button id="nextTurn" class="icon" aria-label="Next turn" title="Next turn (Shift + Right)">›</button></div>
+  <div class="scrub"><label for="slider" id="position">Move</label><input type="range" id="slider" min="1" max="1" value="1" aria-label="Scrub through decisions"></div>
+  <div class="play-controls"><button class="icon" id="prev" aria-label="Previous decision" title="Previous decision (Left)">‹</button><button class="play" id="play" aria-label="Play replay" title="Play or pause replay">▶</button><button class="icon" id="next" aria-label="Next decision" title="Next decision (Right)">›</button></div>
+  <button id="follow" aria-pressed="false">Follow latest</button>
+</section>
+<div class="columns">
+<section class="board" aria-label="Game board">
+ <div class="recap-head"><div><div class="kicker" id="turnOwner"></div><h2 id="recapTitle">Turn recap</h2></div><span id="recapAt"></span></div>
+ <div class="recap-lanes"><section><h3>Played</h3><div id="played" class="action-cards"></div></section><section><h3>Bought</h3><div id="bought" class="action-cards"></div></section></div>
+ <div id="otherGains" class="other-gains" hidden></div>
+ <div class="board-head"><h2>Supply</h2><div class="tabs" aria-label="Supply piles"><button id="kingdom" aria-pressed="true">Kingdom</button><button id="base" aria-pressed="false">Base piles</button></div></div>
+ <div id="supply" class="supply"></div>
+ <div class="hand-head"><div><div class="kicker">Before the move</div><h2 id="handTitle">Hand</h2></div><div id="resources" class="resources"></div></div>
+ <div class="hand" id="hand"></div><div id="zones" class="zones"></div>
+</section>
+<aside class="side"><section class="panel" id="decision"></section><section class="panel log"><div class="log-head"><h2>Game log</h2><span id="logTurn"></span></div><div id="log" aria-label="Game actions by turn"></div></section></aside>
+</div>
+</div>
+</main>
+<dialog id="cardDialog" aria-labelledby="dialogTitle"><button id="closeCard" aria-label="Close card details">×</button><div id="details"></div></dialog>
+</body></html>

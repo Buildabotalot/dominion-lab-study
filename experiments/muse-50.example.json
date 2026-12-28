@@ -1,0 +1,29 @@
+{
+  "version": "live-study-1",
+  "study": {
+    "models": [
+      "meta/muse-ember"
+    ],
+    "lineages": 1,
+    "kingdomId": "witching-hour",
+    "opponentFamilies": [
+      "paper_big_smithy"
+    ],
+    "maxInputTokens": 64000,
+    "compactAtTokens": 40000,
+    "learningGames": 50,
+    "design": "win_series"
+  },
+  "runtime": {
+    "paidExecution": false,
+    "accessVerified": false,
+    "environmentReviewed": false,
+    "limitMicros": 0,
+    "prices": {
+      "meta/muse-ember": {
+        "inputCeiling": 0.125,
+        "output": 0.5
+      }
+    }
+  }
+}
