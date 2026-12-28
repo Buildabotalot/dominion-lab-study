@@ -69,4 +69,4 @@ With Python 3.11 or newer as well, `npm test` runs the main checks and `npm run 
 
 ## About this project
 
-This is an unofficial research project. Dominion belongs to its designer and publisher, who have nothing to do with it. [Sources and reuse limits](docs/SOURCES.md) lists what we built on. The project doesn't have a license yet, so please ask in an issue before you reuse the code.
+This is an unofficial research project. Dominion belongs to its designer and publisher, who have nothing to do with it. [Sources and reuse limits](docs/SOURCES.md) lists what we built on. Our own code and docs are under the [MIT license](LICENSE). It doesn't cover Dominion's name, cards or rules, and the [borrowed buying rules](research/vendor/domray/README.md) keep their own MIT notice.
