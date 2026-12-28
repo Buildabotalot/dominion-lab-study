@@ -2,7 +2,7 @@
 
 **A language model played well with a good strategy in its notes. The notes it wrote itself, even after 25 games against that strategy, barely helped.**
 
-With a hand-written buying guide, Inkling 2 Mini scored 0.613 against three scripted opponents in the card game Dominion. That's what a script following the same guide scores. With notes it wrote itself, after 25 games against a player using that guide, it scored 0.067.
+With a hand-written buying guide, Inkling 2 Mini scored 0.613 against three scripted opponents in the card game Dominion. A script following the same guide also scored 0.613, in a separate run of 12,000 games. With notes it wrote itself, after 25 games against a player using that guide, it scored 0.067.
 
 ## The problem
 
@@ -12,13 +12,13 @@ So we ask three things. Does a model get better at a game by playing it and rewr
 
 ## The approach
 
-Dominion fits because each game uses ten types of cards, called a kingdom, and swapping them makes a new problem with the same rules. A card you buy now changes what you can draw later, so one good purchase isn't enough.
+Dominion fits because each game adds ten types of cards, called a kingdom, to the same seven basic ones. Swapping the ten makes a new problem with the same rules. A card you buy now changes what you can draw later, so one good purchase isn't enough.
 
 1. **Practice.** The model plays 25 games and rewrites its notes after each one.
 2. **Freeze.** The notes stop changing.
 3. **Test.** A fresh copy of the model gets only those notes and plays new deals, going first in half of the games.
 
-The model makes the buying decisions and a script does the rest, so a score says something about strategy and not about handling the rules. Notes from practice are compared with playing without notes and with the notes the model wrote before its first game. The guide is compared with playing without notes.
+The model decides which cards to buy or gain and a script does the rest, so a score says something about strategy and not about handling the rules. Notes from practice are compared with playing without notes and with the notes the model wrote before its first game. The guide is compared with playing without notes.
 
 ## What we found
 
@@ -49,7 +49,7 @@ This is one model, one practice kingdom and a small set of decisions. The Decemb
 
 ## What's next
 
-1. **Test the writing step alone.** Give the model the same 25 games again, once with the usual recap and once with a list of what each player bought at each number of coins. The second time, the model is also asked to compare the two players' purchases. If that helps, what it gets to see and is asked to do was at least part of the problem.
+1. **Test the writing step alone.** Give the model the same 25 games again, once with the usual recap and once with that recap plus a list of what each player bought, grouped by how many coins they had. The second time, the model is also asked to compare the two players' purchases. If that helps, what it gets to see and is asked to do was at least part of the problem.
 2. **Try the guide on other kingdoms.** It was written for one. This shows whether a written strategy helps when the cards change.
 3. **Compare notes with training.** Only if the first two say it's worth it: let the model learn the same games through its weights and see which carries over better.
 
